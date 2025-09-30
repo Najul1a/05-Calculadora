@@ -1,35 +1,140 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import {useState} from "react";
-
+import {
+  Text,
+  SafeAreaView,
+  View,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
+import { useState } from 'react';
 
 export default function App() {
+  const [valorDigitado, setValorDigitado] = useState('');
+  const [resultado, setResultado] = useState('');
 
-  const [valo1, setValor1] = useState("");
-  const [valo2, setValor2] = useState("");
-  const [resultado, setResultado] = useState(null);
+  const handlePress = (value) => {
+    setValorDigitado((prev) => prev + value);
+  };
+
+  const igual = () => {
+    try {
+      const calcResult = eval(valorDigitado);
+      setResultado(valorDigitado);
+      setValorDigitado(calcResult.toString());
+    } catch (error) {
+      setResultado('Erro');
+    }
+  };
+
+  const handleClear = () => {
+    setResultado('');
+    setValorDigitado('');
+  };
 
   return (
     <View style={styles.container}>
-      <StatusBar style="auto" />
-      <Text style={styles.title}>Calculadora</Text>
+      <View style={styles.display}>
+        <Text style={styles.resultText}>{resultado}</Text>
+        <Text style={styles.inputText}>{valorDigitado}</Text>
+      </View>
 
-      <TextInput
-      style={styles.input}
-      placeholder="Digite o primeiro número"
-      keyboardType="numeric"
-      value={valor1}
-      onChangeText={setValor1}
-      />
+      {/* botões da calculadora */}
+      <View style={styles.buttons}>
+        <View style={styles.row}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('7')}>
+            <Text style={styles.buttonText}>7</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('8')}>
+            <Text style={styles.buttonText}>8</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('9')}>
+            <Text style={styles.buttonText}>9</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress(' / ')}>
+            <Text style={styles.buttonText}>÷</Text>
+          </TouchableOpacity>
+        </View>
 
-<TextInput
-      style={styles.input}
-      placeholder="Digite o primeiro número"
-      keyboardType="numeric"
-      value={valor2}
-      onChangeText={setValor2}
-      />
+        <View style={styles.row}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('4')}>
+            <Text style={styles.buttonText}>4</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('5')}>
+            <Text style={styles.buttonText}>5</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('6')}>
+            <Text style={styles.buttonText}>6</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress(' * ')}>
+            <Text style={styles.buttonText}>×</Text>
+          </TouchableOpacity>
+        </View>
 
+        <View style={styles.row}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('1')}>
+            <Text style={styles.buttonText}>1</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('2')}>
+            <Text style={styles.buttonText}>2</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('3')}>
+            <Text style={styles.buttonText}>3</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress(' - ')}>
+            <Text style={styles.buttonText}>-</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.row}>
+          <TouchableOpacity style={styles.button} onPress={handleClear}>
+            <Text style={styles.buttonText}>C</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('0')}>
+            <Text style={styles.buttonText}>0</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress('.')}>
+            <Text style={styles.buttonText}>,</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => handlePress(' + ')}>
+            <Text style={styles.buttonText}>+</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.row}>
+          <TouchableOpacity style={styles.button} onPress={igual}>
+            <Text style={styles.buttonText}>=</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
   );
 }
@@ -37,23 +142,46 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f0f0f0',
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+    padding: 20,
+    backgroundColor: '#222',
   },
-  title:{
-    fontSize:28,
-    fontWeight: "bold",
+  display: {
     marginBottom: 20,
+    padding: 20,
+    minHeight: 100,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    borderRadius: 10,
+    backgroundColor: '#333',
   },
-  input: {
-    borderWidth: 1,
-    borderColor: "ccc",
-    borderRadius: 8,
-    padding: 10,
-    fontSize: 18,
-    width: "80%",
-    marginBottom: 15,
-    textAlign: "center",
+  inputText: {
+    fontSize: 28,
+    color: '#fff',
+  },
+  resultText: {
+    fontSize: 24,
+    color: '#aaa',
+    fontWeight: 'bold',
+  },
+  buttons: {
+    marginBottom: 40,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  button: {
+    flex: 1,
+    alignItems: 'center',
+    margin: 5,
+    paddingVertical: 20,
+    borderRadius: 10,
+    backgroundColor: '#444',
+  },
+  buttonText: {
+    fontSize: 24,
+    color: '#fff',
   },
 });
